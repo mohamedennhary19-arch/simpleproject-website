@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimoCars — Premium Car Encyclopedia</title>
+    <meta name="description" content="Search any car and discover pricing, specs, and detailed information with SimoCars.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5"/>
+                        <path d="M8 18C8 18 10 12 16 12C22 12 24 18 24 18" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="11" cy="19" r="2.5" stroke="url(#logo-grad)" stroke-width="1.5"/>
+                        <circle cx="21" cy="19" r="2.5" stroke="url(#logo-grad)" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Simo<span class="logo-highlight">Cars</span></span>
+            </div>
+            <nav class="header-nav">
+                <span class="nav-badge">250+ Cars</span>
+                <span class="nav-badge">Live Prices</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+        <section class="hero" id="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge animate-in">
+                    <span class="pulse-dot"></span>
+                    Premium Car Database
+                </div>
+                <h1 class="hero-title animate-in">
+                    Discover Any Car.<br>
+                    <span class="gradient-text">Instantly.</span>
+                </h1>
+                <p class="hero-subtitle animate-in">
+                    Search from hundreds of cars worldwide. Get real-time pricing, performance specs, and detailed information — all in one place.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="search-container animate-in" id="search-container">
+                    <div class="search-wrapper">
+                        <div class="search-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Search any car... (e.g. BMW M3, Tesla Model S)" 
+                            autocomplete="off"
+                            aria-label="Search for a car"
+                        >
+                        <div class="search-shortcut" id="search-shortcut">
+                            <kbd>Ctrl</kbd><kbd>K</kbd>
+                        </div>
+                        <button class="search-clear hidden" id="search-clear" aria-label="Clear search">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Search Suggestions Dropdown -->
+                    <div class="search-dropdown hidden" id="search-dropdown">
+                        <div class="dropdown-header">
+                            <span class="dropdown-label">Suggestions</span>
+                            <span class="dropdown-count" id="result-count"></span>
+                        </div>
+                        <ul class="dropdown-list" id="dropdown-list" role="listbox"></ul>
+                    </div>
+                </div>
+
+                <!-- Popular Tags -->
+                <div class="popular-tags animate-in" id="popular-tags">
+                    <span class="tags-label">Popular:</span>
+                    <button class="tag-btn" data-search="BMW M3">BMW M3</button>
+                    <button class="tag-btn" data-search="Tesla Model S">Tesla Model S</button>
+                    <button class="tag-btn" data-search="Porsche 911">Porsche 911</button>
+                    <button class="tag-btn" data-search="Mercedes AMG GT">AMG GT</button>
+                    <button class="tag-btn" data-search="Lamborghini Huracán">Huracán</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Car Detail Modal -->
+        <div class="modal-overlay hidden" id="modal-overlay">
+            <div class="modal" id="car-modal" role="dialog" aria-modal="true">
+                <button class="modal-close" id="modal-close" aria-label="Close modal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+                <div class="modal-content" id="modal-content">
+                    <!-- Dynamic content injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <section class="results-section hidden" id="results-section">
+            <div class="results-header">
+                <h2 class="results-title" id="results-title">Search Results</h2>
+                <span class="results-count" id="results-count-display"></span>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 SimoCars. All car data for informational purposes.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
